@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker - Learning Progress Management</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #f8fafc;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        .content {
+            padding: 2rem;
+        }
+        .app-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .info-card {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .info-card h3 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+            font-size: 1.2rem;
+        }
+        .info-card ul {
+            margin: 0;
+            padding-left: 1.5rem;
+            color: #475569;
+        }
+        .info-card li {
+            margin-bottom: 0.5rem;
+        }
+        .launch-section {
+            text-align: center;
+            padding: 2rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 2px dashed #cbd5e1;
+        }
+        .launch-section h2 {
+            margin: 0 0 1rem 0;
+            color: #1e293b;
+        }
+        .launch-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 0.5rem;
+        }
+        .launch-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.4);
+        }
+        .dev-info {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 2rem 0;
+        }
+        .dev-info h3 {
+            margin: 0 0 0.5rem 0;
+            color: #92400e;
+        }
+        .dev-info p {
+            margin: 0;
+            color: #78350f;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .feature {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .feature:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .feature h4 {
+            margin: 0 0 0.5rem 0;
+            color: #1e293b;
+        }
+        .feature p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📚 Study Tracker</h1>
+            <p>Advanced Learning Progress Management System by Uday Kumar</p>
+        </header>
+        
+        <div class="content">
+            <div class="app-info">
+                <div class="info-card">
+                    <h3>🎯 Core Features</h3>
+                    <ul>
+                        <li>Visual calendar with study day tracking</li>
+                        <li>Comprehensive statistics dashboard</li>
+                        <li>Goal setting and progress monitoring</li>
+                        <li>Subject categorization system</li>
+                        <li>Pomodoro timer integration</li>
+                        <li>Single modal system for better UX</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🛠 Technology Stack</h3>
+                    <ul>
+                        <li>Next.js 15 with App Router</li>
+                        <li>TypeScript 5 for type safety</li>
+                        <li>Tailwind CSS for styling</li>
+                        <li>shadcn/ui component library</li>
+                        <li>Prisma ORM with SQLite</li>
+                        <li>Zustand for state management</li>
+                        <li>NextAuth.js for authentication</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3>🚀 Advanced Features</h3>
+                    <ul>
+                        <li>Intelligent learning insights</li>
+                        <li>Automatic study time calculation</li>
+                        <li>Progress visualization charts</li>
+                        <li>Responsive mobile design</li>
+                        <li>Dark mode support</li>
+                        <li>Real-time data synchronization</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">📅</div>
+                    <h4>Calendar View</h4>
+                    <p>Interactive calendar with color-coded study days and quick statistics</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">⏱️</div>
+                    <h4>Pomodoro Timer</h4>
+                    <p>Integrated timer with customizable sessions and break periods</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h4>Analytics</h4>
+                    <p>Comprehensive statistics and progress tracking with visual charts</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Goal Management</h4>
+                    <p>Set and track learning goals with deadline reminders</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🏷️</div>
+                    <h4>Subject Tags</h4>
+                    <p>Organize study sessions by subject and category</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">🔔</div>
+                    <h4>Smart Reminders</h4>
+                    <p>Intelligent notifications for study sessions and goals</p>
+                </div>
+            </div>
+            
+            <div class="dev-info">
+                <h3>🛠 Development Information</h3>
+                <p>This HTML file provides a preview of your Study Tracker application created by Uday Kumar. The actual Next.js application runs on port 3000.</p>
+                <div class="code-block">
+# To run the full application:
+npm run dev
+
+# Then visit: http://localhost:3000
+
+# To check code quality:
+npm run lint
+                </div>
+            </div>
+            
+            <div class="launch-section">
+                <h2>🚀 Launch Your Application</h2>
+                <p>Your Study Tracker application is ready to use!</p>
+                <a href="http://localhost:3000" class="launch-button" target="_blank">
+                    Open Web App
+                </a>
+                <a href="#" onclick="window.open('http://localhost:3000', '_blank', 'width=1200,height=800'); return false;" class="launch-button">
+                    Open in Popup Window
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if the app is running
+            fetch('http://localhost:3000/api/health')
+                .then(response => {
+                    if (response.ok) {
+                        document.querySelector('.launch-section').innerHTML += `
+                            <div style="margin-top: 1rem; padding: 1rem; background: #dcfce7; border-radius: 6px; color: #166534;">
+                                ✅ Application is running and ready!
+                            </div>
+                        `;
+                    }
+                })
+                .catch(() => {
+                    document.querySelector('.launch-section').innerHTML += `
+                        <div style="margin-top: 1rem; padding: 1rem; background: #fee2e2; border-radius: 6px; color: #991b1b;">
+                            ⚠️ Application may not be running. Start it with: <code>npm run dev</code>
+                        </div>
+                    `;
+                });
+        });
+    </script>
+</body>
+</html>

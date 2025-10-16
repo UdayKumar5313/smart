@@ -1,0 +1,94 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  settings  Json?    // User settings like darkMode, notifications, pomodoro config
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  studyDays StudyDay[]
+  analytics Analytics?
+  achievements Achievement[]
+}
+
+model StudyDay {
+  id         String    @id @default(cuid())
+  date       String    // Format: "2025-10-14"
+  day        String    // Format: "Tuesday"
+  isComplete Boolean   @default(false)
+  userId     String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions Session[]
+  
+  @@unique([userId, date])
+}
+
+model Session {
+  id          String   @id @default(cuid())
+  sessionId   String   // Format: "s1-m1"
+  start       String   // Format: "17:30"
+  end         String   // Format: "19:00"
+  subject     String   // Format: "M1"
+  priority    String   // "hard", "medium", "easy"
+  isComplete  Boolean  @default(false)
+  notes       String?
+  studyDayId  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  studyDay StudyDay @relation(fields: [studyDayId], references: [id], onDelete: Cascade)
+}
+
+model Subject {
+  id         String @id @default(cuid())
+  name       String @unique
+  totalHours Int
+  userId     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Analytics {
+  id             String @id @default(cuid())
+  currentStreak  Int    @default(0)
+  longestStreak  Int    @default(0)
+  totalStudyTime Int    @default(0) // in minutes
+  userId         String  @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievements Achievement[]
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  icon        String?
+  unlockedAt  DateTime @default(now())
+  userId      String
+  analyticsId String
+  createdAt   DateTime @default(now())
+  
+  analytics Analytics @relation(fields: [analyticsId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
